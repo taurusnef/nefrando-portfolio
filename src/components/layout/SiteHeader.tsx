@@ -52,7 +52,7 @@ export function SiteHeader() {
   }, [open, close]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-line bg-charcoal">
+    <header id="top" className="sticky top-0 z-50 border-b border-line bg-charcoal">
       <div className="mx-auto flex h-[var(--header-h)] max-w-[88rem] items-center justify-between px-5 sm:px-8 lg:px-12">
         <Link
           href="/#home"
