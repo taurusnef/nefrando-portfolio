@@ -1,4 +1,4 @@
-import { ArrowUpRight, BriefcaseBusiness, Mail } from "lucide-react";
+import { ArrowUpRight, Instagram, Linkedin, Mail } from "lucide-react";
 import { brandIcons } from "@/components/ui/brandIcons";
 import { contact, contactSection } from "@/data/site";
 
@@ -6,7 +6,7 @@ const isDev = process.env.NODE_ENV === "development";
 
 export function Contact() {
   const { label, heading, text } = contactSection;
-  const hasAny = contact.email || contact.githubUrl || contact.linkedinUrl;
+  const hasAny = contact.email || contact.githubUrl || contact.linkedinUrl || contact.instagramUrl;
 
   return (
     <section id="contact" aria-labelledby="contact-title" className="relative isolate overflow-hidden border-t border-line">
@@ -74,10 +74,17 @@ export function Contact() {
             )}
             {contact.linkedinUrl ? (
               <ExternalButton href={contact.linkedinUrl} label="LinkedIn">
-                <BriefcaseBusiness className="h-4 w-4" aria-hidden />
+                <Linkedin className="h-4 w-4" aria-hidden />
               </ExternalButton>
             ) : (
               <MissingHint what="LinkedIn link" field="contact.linkedinUrl" />
+            )}
+            {contact.instagramUrl ? (
+              <ExternalButton href={contact.instagramUrl} label="Instagram">
+                <Instagram className="h-4 w-4" aria-hidden />
+              </ExternalButton>
+            ) : (
+              <MissingHint what="Instagram link" field="contact.instagramUrl" />
             )}
             {!hasAny && !isDev && <span className="sr-only">Contact details coming soon.</span>}
           </div>
