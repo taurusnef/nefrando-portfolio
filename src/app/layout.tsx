@@ -37,7 +37,7 @@ const personJsonLd = {
   url: siteUrl,
   jobTitle: brand.positioning,
   ...(contact.email && { email: `mailto:${contact.email}` }),
-  sameAs: [contact.githubUrl, contact.linkedinUrl].filter(Boolean),
+  sameAs: [contact.githubUrl, contact.linkedinUrl, contact.instagramUrl].filter(Boolean),
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
