@@ -1,4 +1,4 @@
-import { ArrowUpRight, Instagram, Linkedin, Mail } from "lucide-react";
+import { ArrowUpRight, BriefcaseBusiness, Camera, Mail } from "lucide-react";
 import { brandIcons } from "@/components/ui/brandIcons";
 import { contact, contactSection } from "@/data/site";
 
@@ -74,14 +74,14 @@ export function Contact() {
             )}
             {contact.linkedinUrl ? (
               <ExternalButton href={contact.linkedinUrl} label="LinkedIn">
-                <Linkedin className="h-4 w-4" aria-hidden />
+                <BriefcaseBusiness className="h-4 w-4" aria-hidden />
               </ExternalButton>
             ) : (
               <MissingHint what="LinkedIn link" field="contact.linkedinUrl" />
             )}
             {contact.instagramUrl ? (
               <ExternalButton href={contact.instagramUrl} label="Instagram">
-                <Instagram className="h-4 w-4" aria-hidden />
+                <Camera className="h-4 w-4" aria-hidden />
               </ExternalButton>
             ) : (
               <MissingHint what="Instagram link" field="contact.instagramUrl" />
