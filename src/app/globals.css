@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+/* NEFRANDO design tokens: the brief's palette, usable as bg-charcoal, text-cream, border-line, etc. */
+@theme {
+  --color-charcoal: #20201f;
+  --color-charcoal-2: #292927;
+  --color-cream: #f2ebdd;
+  --color-orange: #ff5a1f;
+  --color-muted: #aaa69c;
+  --color-line: #55514a;
+  --color-card: #e9dfca;
+
+  --font-display: var(--font-archivo), "Arial Narrow", Arial, sans-serif;
+  --font-sans: var(--font-archivo), Arial, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+}
+
+:root {
+  --header-h: 4rem;
+}
+@media (min-width: 1024px) {
+  :root {
+    --header-h: 4.5rem;
+  }
+}
+
+html {
+  background: var(--color-charcoal);
+  color: var(--color-cream);
+  scroll-padding-top: calc(var(--header-h) + 1px);
+  -webkit-text-size-adjust: 100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--color-orange);
+  color: var(--color-charcoal);
+}
+
+@layer base {
+  /* In the base layer so components can replace it (e.g. project cards use a ring on the whole card). */
+  :focus-visible {
+    outline: 2px solid var(--color-orange);
+    outline-offset: 3px;
+  }
+}
+
+/* Condensed, heavy display type used for big editorial headlines. */
+.type-display {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-stretch: 72%;
+  font-variation-settings: "wdth" 72;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+/* Small mono labels: "NEFRANDO / 001" style. */
+.type-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Hero entrance animations in pure CSS: they start at first paint (no wait for JavaScript),
+   so the headline and illustration are never hidden behind hydration. */
+@keyframes nef-rise {
+  from { transform: translateY(105%); }
+  to { transform: none; }
+}
+@keyframes nef-fade-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes nef-settle {
+  from { transform: scale(0.97); }
+  to { transform: none; }
+}
+.anim-rise { animation: nef-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: var(--delay, 0s); }
+.anim-fade-up { animation: nef-fade-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: var(--delay, 0s); }
+.anim-settle { animation: nef-settle 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: var(--delay, 0s); }
+@media (prefers-reduced-motion: reduce) {
+  .anim-rise, .anim-fade-up, .anim-settle { animation: none; }
+}
