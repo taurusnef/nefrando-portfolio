@@ -1,27 +1,25 @@
-// Central project data. Add a project by appending an object; the carousel and (Stage 4) detail pages read from here.
-// Only facts the owner supplied are filled in. Leave a field undefined rather than guessing.
+// Central project data. Add a project by appending an object; the carousel and detail pages read from here.
+// Project descriptions and links are based on the owner's projects and supplied live URLs.
 
 export type ProjectImage = { src: string; width: number; height: number; alt: string };
+export type ProjectLink = { label: string; href: string };
 
 export type Project = {
-  slug: string; // URL: /projects/<slug>
+  slug: string;
   name: string;
   category: string;
-  summary: string; // short description for the card and the page intro
-  tags: string[]; // technologies, or topic tags where no stack applies
-  tagsAreTopics?: boolean; // true when tags are topics, not technologies (page shows "Topics")
-  focus?: string[]; // "Key features & focus" list on the detail page
-
-  // Detail page: every section below appears only when filled in. Leave undefined rather than guessing.
-  overview?: string[]; // longer description paragraphs (the Overview section appears only when set)
-  problem?: string; // the problem the project addresses
+  summary: string;
+  tags: string[];
+  tagsAreTopics?: boolean;
+  focus?: string[];
+  overview?: string[];
+  problem?: string;
   objectives?: string[];
-  process?: { title: string; text: string }[]; // development process steps
-  notes?: string[]; // development notes
-  status?: string; // e.g. "Live", "In development", "Paused"
-  liveUrl?: string;
-  githubUrl?: string;
-  thumbnail?: ProjectImage; // put files in /public/images/projects/<slug>/; without one, a designed cover is shown
+  process?: { title: string; text: string }[];
+  notes?: string[];
+  status?: string;
+  links?: ProjectLink[];
+  thumbnail?: ProjectImage;
   screenshots?: (ProjectImage & { caption?: string })[];
 };
 
@@ -42,14 +40,17 @@ export const projects: Project[] = [
     name: "JPNLearning",
     category: "Web Application",
     summary:
-      "A Japanese language learning platform designed to help learners study Japanese through structured lessons, vocabulary, exercises, and learning progress tracking.",
+      "A structured Japanese-learning platform that guides learners through organized lessons, vocabulary, exercises, and learning progress, with a focus on the JLPT N5–N4 journey.",
     tags: ["Next.js", "TypeScript", "Tailwind CSS", "PostgreSQL", "Prisma"],
     focus: [
-      "JLPT N5–N4",
+      "JLPT N5–N4 learning path",
       "Structured learning modules",
-      "Vocabulary and exercises",
-      "Progress tracking",
-      "Japanese learning experience",
+      "Vocabulary and practice exercises",
+      "Learning progress tracking",
+      "A focused Japanese-learning experience",
+    ],
+    links: [
+      { label: "Open JPNLearning", href: "https://jpnlearning.vercel.app/" },
     ],
   },
   {
@@ -57,15 +58,18 @@ export const projects: Project[] = [
     name: "StoryBatch Studio",
     category: "Creative Technology",
     summary:
-      "A web-based tool for processing and preparing product images in bulk for digital catalogs and social media.",
+      "A browser-based creative tool for preparing product images for catalogs and social media, with bulk uploads, image positioning, canvas backgrounds, and editable text layouts.",
     tags: ["Next.js", "TypeScript", "Tailwind CSS"],
     focus: [
       "Bulk image upload",
-      "Background processing",
+      "Background cleanup and preparation",
       "Image zoom and positioning",
       "Custom canvas backgrounds",
-      "Instagram Story 9:16 layout",
+      "Instagram Story 9:16 layouts",
       "Editable text elements",
+    ],
+    links: [
+      { label: "Open StoryBatch Studio", href: "https://storybatch-studio.vercel.app/" },
     ],
   },
   {
@@ -73,22 +77,55 @@ export const projects: Project[] = [
     name: "Phoebe English World",
     category: "Mobile Application",
     summary:
-      "An interactive English learning game for young children featuring animated characters, vocabulary activities, audio, and interactive gameplay.",
-    tags: ["Flutter", "Dart", "Flame", "Flame Audio"],
+      "A Flutter-based English-learning game for young children. It uses playful 2D characters, animated scenes, vocabulary activities, and audio interactions to make early English practice feel like play.",
+    tags: ["Flutter", "Dart", "Flame", "Flame Audio", "flutter_tts", "speech_to_text"],
+    focus: [
+      "Playful 2D animated characters",
+      "Interactive vocabulary activities",
+      "Audio-led learning and listening",
+      "Text-to-speech and speech interaction experiments",
+      "A child-friendly, game-based learning experience",
+    ],
+    notes: [
+      "Built as a mobile learning-game project, with interactive scenes and character-based activities.",
+    ],
   },
   {
     slug: "omisora",
     name: "Omisora.JPN",
     category: "Digital Business & Operations",
-    summary: "A Japan-to-Indonesia shopping and forwarding business supported by digital operational workflows.",
-    tags: ["AppSheet", "Google Sheets", "Productivity tools"],
+    summary:
+      "A Japan-to-Indonesia personal-shopping and baggage-forwarding service supported by digital operations and a customer-facing order portal. Customers can look up an order to review its status, items, payment summary, trip details, shipping updates, and baggage information.",
+    tags: ["Next.js", "React", "TypeScript", "Tailwind CSS", "AppSheet", "Google Sheets"],
     focus: [
-      "Product catalogs",
-      "Inventory management",
-      "Order tracking",
-      "Customer operations",
-      "Pricing systems",
-      "Business automation",
+      "Customer order lookup by Order ID",
+      "Order status and timeline",
+      "Payment summary and remaining balance",
+      "Trip, item, and shipping information",
+      "Baggage details for baggage orders",
+      "Product catalog, inventory, and customer operations",
+    ],
+  },
+  {
+    slug: "invoice-studio",
+    name: "Invoice Studio",
+    category: "Web Application",
+    summary:
+      "A browser-based invoice maker for creating and customizing professional invoices, managing business and bank details, calculating totals, and preparing print-ready PDF invoices.",
+    tags: ["Next.js", "React", "TypeScript", "CSS"],
+    focus: [
+      "Invoice dashboard with search and status filters",
+      "Built-in templates and a custom template builder",
+      "Business profile, logo, and multiple bank accounts",
+      "Automatic subtotal, discount, tax, shipping, and balance calculations",
+      "IDR, USD, and JPY currency support",
+      "A4 invoice layout and print-to-PDF workflow",
+    ],
+    notes: [
+      "This MVP stores invoice data in the current browser using local storage. It does not yet include user accounts or cloud synchronization.",
+    ],
+    links: [
+      { label: "Open Invoice Studio", href: "https://invoice-studio-opal.vercel.app/" },
     ],
   },
   {
@@ -96,17 +133,20 @@ export const projects: Project[] = [
     name: "SciPlora",
     category: "Content & Media",
     summary:
-      "A creative media project focused on educational storytelling, science, exploration, and knowledge-based content.",
-    tags: ["Educational storytelling", "Science", "Exploration"],
+      "An educational media project built around science, exploration, and knowledge-based storytelling, shared through video content for curious learners.",
+    tags: ["Educational storytelling", "Science", "Exploration", "Video content"],
     tagsAreTopics: true,
+    links: [
+      { label: "Watch SciPlora on YouTube", href: "https://www.youtube.com/@SciPlora" },
+    ],
   },
   {
     slug: "other-projects",
     name: "Other Projects",
     category: "Research & Experiments",
     summary:
-      "A collection of supporting experiments, product research, catalog production, automation, and other digital initiatives.",
-    tags: ["Experiments", "Product research", "Automation"],
+      "A collection of smaller experiments and supporting work across digital tools, workflow automation, product research, and visual catalog production.",
+    tags: ["Experiments", "Product research", "Automation", "Visual content"],
     tagsAreTopics: true,
   },
 ];
