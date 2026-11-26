@@ -9,6 +9,7 @@ export function SiteFooter() {
     contact.email && { label: "Email", href: `mailto:${contact.email}`, external: false },
     contact.githubUrl && { label: "GitHub", href: contact.githubUrl, external: true },
     contact.linkedinUrl && { label: "LinkedIn", href: contact.linkedinUrl, external: true },
+    contact.instagramUrl && { label: "Instagram", href: contact.instagramUrl, external: true },
   ].filter(Boolean) as { label: string; href: string; external: boolean }[];
 
   return (
