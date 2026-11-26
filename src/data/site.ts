@@ -134,6 +134,7 @@ export const contact = {
   email: "taurus.nefrando@gmail.com", // e.g. "hello@yourdomain.com" (the Get in Touch button opens an email to it)
   githubUrl: "https://github.com/taurusnef", // e.g. "https://github.com/your-username"
   linkedinUrl: "https://www.linkedin.com/in/nefrando-taurus-b125259a", // e.g. "https://www.linkedin.com/in/your-profile"
+  instagramUrl: "https://www.instagram.com/nefrando/",
 };
 
 export const contactSection = {
