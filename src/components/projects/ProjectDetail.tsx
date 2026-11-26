@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, ArrowUpRight, GitBranch } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import type { Project } from "@/data/projects";
 import { ProjectCover } from "./ProjectCover";
 
@@ -47,19 +47,26 @@ export function ProjectDetail({ project, index, total, prev, next }: Props) {
               <MetaRow label="Category">{project.category}</MetaRow>
               {project.status && <MetaRow label="Status">{project.status}</MetaRow>}
               <MetaRow label={isTechStack(project) ? "Stack" : "Topics"}>{project.tags.join(" · ")}</MetaRow>
-              {(project.liveUrl || project.githubUrl) && (
+              {project.links && project.links.length > 0 && (
                 <MetaRow label="Links">
                   <span className="flex flex-wrap gap-3">
-                    {project.liveUrl && (
-                      <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="type-label inline-flex items-center gap-2 rounded-full bg-orange px-4 py-2 text-charcoal transition-colors hover:bg-cream">
-                        Live demo <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
+                    {project.links.map((link, linkIndex) => (
+                      <a
+                        key={link.href}
+                        href={link.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={`type-label inline-flex items-center gap-2 rounded-full px-4 py-2 transition-colors ${
+                          linkIndex === 0
+                            ? "bg-orange text-charcoal hover:bg-cream"
+                            : "border border-line text-cream hover:border-cream"
+                        }`}
+                      >
+                        {link.label}
+                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
+                        <span className="sr-only">(opens in a new tab)</span>
                       </a>
-                    )}
-                    {project.githubUrl && (
-                      <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="type-label inline-flex items-center gap-2 rounded-full border border-line px-4 py-2 text-cream transition-colors hover:border-cream">
-                        <GitBranch className="h-3.5 w-3.5" aria-hidden /> GitHub
-                      </a>
-                    )}
+                    ))}
                   </span>
                 </MetaRow>
               )}
