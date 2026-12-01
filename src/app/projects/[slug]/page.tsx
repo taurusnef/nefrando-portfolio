@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { existsSync } from "node:fs";
+import path from "node:path";
 import { notFound } from "next/navigation";
 import { ProjectDetail } from "@/components/projects/ProjectDetail";
 import { getProject, projects } from "@/data/projects";
@@ -16,6 +18,9 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const project = getProject((await params).slug);
   if (!project) return {};
   const title = `${project.name} — ${project.category} | NEFRANDO`;
+  // Social preview from `npm run og`; falls back to the home image until one is generated.
+  const ogFile = `/images/og/${project.slug}.png`;
+  const ogImage = existsSync(path.join(process.cwd(), "public", ogFile)) ? ogFile : "/images/og/home.png";
   return {
     title,
     description: project.summary,
@@ -24,8 +29,9 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
       title,
       description: project.summary,
       type: "article",
-      ...(project.thumbnail && { images: [{ url: project.thumbnail.src, width: project.thumbnail.width, height: project.thumbnail.height }] }),
+      images: [{ url: ogImage, width: 1200, height: 630, alt: `${project.name} — ${project.category}` }],
     },
+    twitter: { card: "summary_large_image", images: [ogImage] },
   };
 }
 

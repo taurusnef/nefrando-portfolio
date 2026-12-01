@@ -23,6 +23,7 @@ export const skillGroups: SkillGroup[] = [
     title: "Frontend",
     skills: [
       { name: "Next.js", icon: { brand: "nextjs" } },
+      { name: "React", icon: { brand: "react" } },
       { name: "TypeScript", icon: { brand: "typescript" } },
       { name: "Tailwind CSS", icon: { brand: "tailwind" } },
     ],

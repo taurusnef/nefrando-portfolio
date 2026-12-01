@@ -1,8 +1,8 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import type { Project } from "@/data/projects";
 import { ProjectCover } from "./ProjectCover";
+import { ProjectShot } from "./ProjectShot";
 
 export function ProjectCard({ project, index }: { project: Project; index: number }) {
   return (
@@ -11,14 +11,10 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
       <div className="relative m-2 aspect-[16/11] overflow-hidden rounded-[1.1rem]">
         <div className="h-full w-full transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.03]">
           {project.thumbnail ? (
-            <Image
-              src={project.thumbnail.src}
-              width={project.thumbnail.width}
-              height={project.thumbnail.height}
-              alt={project.thumbnail.alt}
-              draggable={false}
-              sizes="(min-width: 1280px) 28rem, (min-width: 768px) 45vw, 90vw"
-              className="h-full w-full object-cover"
+            <ProjectShot
+              image={project.thumbnail}
+              number={String(index + 1).padStart(2, "0")}
+              sizes="(min-width: 1280px) 25rem, (min-width: 768px) 40vw, 82vw"
             />
           ) : (
             <ProjectCover project={project} index={index} />

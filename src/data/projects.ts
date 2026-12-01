@@ -52,6 +52,28 @@ export const projects: Project[] = [
     links: [
       { label: "Open JPNLearning", href: "https://jpnlearning.vercel.app/" },
     ],
+    thumbnail: {
+      src: "/images/projects/jpnlearning/jpn-home.webp",
+      width: 1440,
+      height: 899,
+      alt: "JPNLearning home page: the heading 'Belajar bahasa Jepang, selangkah demi selangkah', a hiragana card for あ, and lesson, progress and daily-mission panels.",
+    },
+    screenshots: [
+      {
+        src: "/images/projects/jpnlearning/jpn-home.webp",
+        width: 1440,
+        height: 899,
+        alt: "JPNLearning home page with the learning dashboard: lessons available, completed lessons, average score, daily mission and streak.",
+        caption: "Home: learning dashboard with daily mission and streak",
+      },
+      {
+        src: "/images/projects/jpnlearning/jpn-kana.webp",
+        width: 1440,
+        height: 899,
+        alt: "JPNLearning Kana Master page: choose Hiragana or Katakana, then pick character groups such as basic kana, dakuten and kana combinations.",
+        caption: "Kana Master: Hiragana and Katakana practice by character group",
+      },
+    ],
   },
   {
     slug: "storybatch",
@@ -70,6 +92,21 @@ export const projects: Project[] = [
     ],
     links: [
       { label: "Open StoryBatch Studio", href: "https://storybatch-studio.vercel.app/" },
+    ],
+    thumbnail: {
+      src: "/images/projects/storybatch/storybatch-editor.webp",
+      width: 1440,
+      height: 899,
+      alt: "StoryBatch Studio editor: photo upload panel, a 9:16 story canvas, and design controls for zoom, canvas colour, templates and text.",
+    },
+    screenshots: [
+      {
+        src: "/images/projects/storybatch/storybatch-editor.webp",
+        width: 1440,
+        height: 899,
+        alt: "StoryBatch Studio three-panel editor: photos, Instagram Story canvas and story design settings with four templates.",
+        caption: "Editor: photo list, 9:16 story canvas and batch design controls",
+      },
     ],
   },
   {
@@ -126,6 +163,28 @@ export const projects: Project[] = [
     ],
     links: [
       { label: "Open Invoice Studio", href: "https://invoice-studio-opal.vercel.app/" },
+    ],
+    thumbnail: {
+      src: "/images/projects/invoice-studio/invoice-editor.webp",
+      width: 1440,
+      height: 899,
+      alt: "Invoice Studio editor: invoice details form on the left and a live A4 invoice preview on the right.",
+    },
+    screenshots: [
+      {
+        src: "/images/projects/invoice-studio/invoice-editor.webp",
+        width: 1440,
+        height: 899,
+        alt: "Invoice Studio new-invoice screen with invoice number, currency, dates, template and client fields beside a live invoice preview.",
+        caption: "Invoice editor with live preview",
+      },
+      {
+        src: "/images/projects/invoice-studio/invoice-desktop.webp",
+        width: 1440,
+        height: 899,
+        alt: "Invoice Studio dashboard with totals for all, paid, unpaid and overdue invoices, recent invoices and the active template.",
+        caption: "Dashboard: invoice totals, recent invoices and active template",
+      },
     ],
   },
   {

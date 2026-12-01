@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import type { Project } from "@/data/projects";
 import { ProjectCover } from "./ProjectCover";
+import { ProjectShot } from "./ProjectShot";
 
 type Props = { project: Project; index: number; total: number; prev: Project; next: Project };
 
@@ -78,14 +79,12 @@ export function ProjectDetail({ project, index, total, prev, next }: Props) {
         <div className="mx-auto max-w-[88rem] px-5 sm:px-8 lg:px-12">
           <div className="relative aspect-[4/3] overflow-hidden rounded-[1.5rem] border border-line sm:aspect-[16/9] lg:aspect-[21/9] lg:rounded-[2rem]">
             {project.thumbnail ? (
-              <Image
-                src={project.thumbnail.src}
-                width={project.thumbnail.width}
-                height={project.thumbnail.height}
-                alt={project.thumbnail.alt}
+              <ProjectShot
+                image={project.thumbnail}
+                number={number}
+                variant="hero"
                 priority
-                sizes="(min-width: 1408px) 82rem, 92vw"
-                className="h-full w-full object-cover"
+                sizes="(min-width: 1408px) 60rem, (min-width: 1024px) 72vw, (min-width: 640px) 80vw, 86vw"
               />
             ) : (
               <ProjectCover project={project} index={index} />
