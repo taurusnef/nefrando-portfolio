@@ -162,7 +162,7 @@ export const projects: Project[] = [
       "This MVP stores invoice data in the current browser using local storage. It does not yet include user accounts or cloud synchronization.",
     ],
     links: [
-      { label: "Open Invoice Studio", href: "https://invoice-studio-opal.vercel.app/" },
+      { label: "Open Invoice Studio", href: "https://invoices-studio.vercel.app/" },
     ],
     thumbnail: {
       src: "/images/projects/invoice-studio/invoice-editor.webp",
