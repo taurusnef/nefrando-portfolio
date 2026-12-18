@@ -196,7 +196,7 @@ export const projects: Project[] = [
     tags: ["Educational storytelling", "Science", "Exploration", "Video content"],
     tagsAreTopics: true,
     links: [
-      { label: "Watch SciPlora on YouTube", href: "https://www.youtube.com/@SciPlora" },
+      { label: "Visit SciPlora Website", href: "https://sciplora-web.vercel.app/" },
     ],
   },
   {
